@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net6.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<RootNamespace>HarvestableBirchBark</RootNamespace>
+		<AssemblyName>HarvestableBirchBark</AssemblyName>
+		<LangVersion>Latest</LangVersion>
+		<IsPackable>false</IsPackable>
+		<AssemblyVersion>1.0.3.0</AssemblyVersion>
+		<FileVersion>1.0.3.0</FileVersion>
+		<NeutralLanguage>en-US</NeutralLanguage>
+		<Platforms>AnyCPU;x64</Platforms>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<TheLongDarkPath>D:\SteamLibrary\steamapps\common\TheLongDark</TheLongDarkPath>
+		<ModsPath>$(TheLongDarkPath)\Mods</ModsPath>
+		<MelonLoaderPath>$(TheLongDarkPath)\MelonLoader</MelonLoaderPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="$(MelonLoaderPath)\net6\MelonLoader.dll" Private="false" />
+		<Reference Include="$(MelonLoaderPath)\net6\0Harmony.dll" Private="false" />
+		<Reference Include="$(MelonLoaderPath)\net6\Il2CppInterop.Common.dll" Private="false" />
+		<Reference Include="$(MelonLoaderPath)\net6\Il2CppInterop.Runtime.dll" Private="false" />
+		<Reference Include="$(MelonLoaderPath)\Il2CppAssemblies\*.dll" Private="false" />
+		<Reference Include="$(ModsPath)\ModSettings.dll" Private="false" />
+		<Reference Include="$(ModsPath)\ModData.dll" Private="false" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="System.Text.Json" />
+		<Using Include="HarmonyLib" />
+		<Using Include="Il2Cpp" />
+		<Using Include="Il2CppTLD.UI" />
+		<Using Include="MelonLoader" />
+		<Using Include="ModData" />
+		<Using Include="ModSettings" />
+		<Using Include="UnityEngine" />
+		<Using Include="UnityEngine.AddressableAssets" />
+	</ItemGroup>
+
+	<Target Name="PostBuild" AfterTargets="Build">
+		<Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsPath)" SkipUnchangedFiles="true" />
+	</Target>
+</Project>
